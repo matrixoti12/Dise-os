@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyric Styles Pro — AE Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;800;900&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --w:#fff;--w2:rgba(255,255,255,.75);--w3:rgba(255,255,255,.4);--w4:rgba(255,255,255,.12);
+  --k:rgba(0,0,0,.95);--shadow:3px 4px 0 rgba(0,0,0,.95);
+  --bg:radial-gradient(ellipse at 30% 60%,#1a0a2e,#050008);
+}
+html,body{min-height:100vh;background:#080808;color:#fff;font-family:'Barlow Condensed',sans-serif;overflow-x:hidden}
+
+/* ══════════════ KEYFRAMES ══════════════ */
+/* — Mask reveals (AE track matte) — */
+@keyframes maskUp    {from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes maskDown  {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes maskLeft  {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes maskRight {from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+
+/* — Position (AE position keyframes) — */
+@keyframes flyUp  {from{opacity:0;transform:translateY(70px)}    to{opacity:1;transform:translateY(0)}}
+@keyframes flyDown{from{opacity:0;transform:translateY(-70px)}   to{opacity:1;transform:translateY(0)}}
+@keyframes flyL   {from{opacity:0;transform:translateX(-90px)}   to{opacity:1;transform:translateX(0)}}
+@keyframes flyR   {from{opacity:0;transform:translateX(90px)}    to{opacity:1;transform:translateX(0)}}
+
+/* — Scale (AE scale keyframes) — */
+@keyframes scaleIn   {from{opacity:0;transform:scale(0.3)}  to{opacity:1;transform:scale(1)}}
+@keyframes scaleDown {from{opacity:0;transform:scale(2.2)}  to{opacity:1;transform:scale(1)}}
+@keyframes scaleInX  {from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes scaleInY  {from{transform:scaleY(0)} to{transform:scaleY(1)}}
+
+/* — Rotation (AE rotation) — */
+@keyframes tilt3D  {from{opacity:0;transform:perspective(500px) rotateX(90deg)}to{opacity:1;transform:perspective(500px) rotateX(0)}}
+@keyframes spinIn  {from{opacity:0;transform:scale(.5) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes swingIn {from{opacity:0;transform:perspective(600px) rotateY(-90deg)}to{opacity:1;transform:perspective(600px) rotateY(0)}}
+
+/* — Fade — */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── CONTINUAS (loop) ── */
+@keyframes breathe   {0%,100%{transform:scale(1)}       50%{transform:scale(1.035)}}
+@keyframes floatUp   {0%,100%{transform:translateY(0)}  50%{transform:translateY(-9px)}}
+@keyframes floatUpR  {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(-2deg)}}
+@keyframes pulseOp   {0%,100%{opacity:1}                50%{opacity:.45}}
+@keyframes pulseOpSoft{0%,100%{opacity:.7}              50%{opacity:.25}}
+@keyframes pulseDot  {0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.9);opacity:1}}
+@keyframes shimmerL  {0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes lineGrow  {0%,100%{opacity:.35;transform:scaleX(.25)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes rulerWave {0%,100%{transform:scaleX(0.4) translateX(0)}50%{transform:scaleX(1) translateX(0)}}
+@keyframes ticker    {0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes tickerRev {0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+@keyframes scanV     {0%{top:-6%}100%{top:108%}}
+@keyframes rotateCW  {to{transform:rotate(360deg)}}
+@keyframes rotateCCW {to{transform:rotate(-360deg)}}
+@keyframes rippleOut {0%{transform:translate(-50%,-50%) scale(.5);opacity:.7}100%{transform:translate(-50%,-50%) scale(3);opacity:0}}
+@keyframes strokeLoop{0%{stroke-dashoffset:1200}100%{stroke-dashoffset:0}}
+@keyframes strokeRev {0%{stroke-dashoffset:0}100%{stroke-dashoffset:1200}}
+@keyframes spotlight {0%,100%{transform:translateX(-120%)}50%{transform:translateX(120%)}}
+@keyframes charWave  {0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes typewr    {from{width:0}to{width:100%}}
+@keyframes counterpunch{0%,100%{letter-spacing:.03em}50%{letter-spacing:.12em}}
+@keyframes energize  {0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.25),0 0 12px rgba(255,255,255,.06)}50%{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 28px rgba(255,255,255,.18)}}
+
+/* ══════════════ UI ══════════════ */
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+.editor{background:#111;border-bottom:1px solid rgba(255,255,255,.07);padding:12px 14px}
+.ed-label{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.22);font-weight:700;margin-bottom:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.ig{flex:1;min-width:80px;display:flex;flex-direction:column;gap:2px}
+.il{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.2);font-weight:700}
+.inp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:6px 9px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.04em;outline:none;width:100%;transition:border-color .2s}
+.inp:focus{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
+.brow{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.bb{background:transparent;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.35);padding:4px 9px;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all .18s}
+.bb:hover,.bb.on{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+
+.nav{display:flex;gap:4px;flex-wrap:wrap;padding:7px 12px;background:#0d0d0d;border-bottom:1px solid rgba(255,255,255,.05);align-items:center}
+.nl{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.15);font-weight:700;margin-right:2px}
+.ns{background:transparent;border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.3);padding:3px 8px;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.09em;font-weight:700;cursor:pointer;transition:all .14s}
+.ns:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.ns.on{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.65)}
+
+.stage{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:280px;padding:44px 36px;transition:background .45s;background:var(--bg)}
+.slbl{position:absolute;top:8px;left:11px;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.14);font-weight:700;pointer-events:none;z-index:10;font-family:'Barlow Condensed',sans-serif}
+
+.content{width:100%;position:relative;z-index:5}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="editor">
+  <div class="ed-label">Editor en vivo</div>
+  <div class="row">
+    <div class="ig"><div class="il">Línea 1</div><input class="inp" id="l1" value="GRANDE ES"></div>
+    <div class="ig"><div class="il">Línea 2</div><input class="inp" id="l2" value="TU FIDELIDAD"></div>
+    <div class="ig"><div class="il">Línea 3</div><input class="inp" id="l3" value="SEÑOR" placeholder="opcional"></div>
+    <div class="ig"><div class="il">Línea 4</div><input class="inp" id="l4" value="" placeholder="opcional"></div>
+  </div>
+  <div class="brow">
+    <span style="font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.18);font-weight:700;margin-right:4px">Fondo:</span>
+    <button class="bb on" onclick="setBg(0,this)">Púrpura</button>
+    <button class="bb" onclick="setBg(1,this)">Azul</button>
+    <button class="bb" onclick="setBg(2,this)">Rojo</button>
+    <button class="bb" onclick="setBg(3,this)">Teal</button>
+    <button class="bb" onclick="setBg(4,this)">Negro</button>
+    <button class="bb" onclick="setBg(5,this)">Dorado</button>
+    <button class="bb" onclick="setBg(6,this)">Índigo</button>
+    <button class="bb" onclick="setBg(7,this)">Verde oscuro</button>
+  </div>
+</div>
+
+<div class="nav" id="nav"></div>
+
+<div class="stage" id="stage">
+  <div class="slbl" id="slbl"></div>
+  <div class="content" id="render"></div>
+</div>
+
+</div>
+<script>
+const BGS=[
+  'radial-gradient(ellipse at 30% 60%,#1a0a2e,#050008)',
+  'radial-gradient(ellipse at 60% 40%,#081828,#010810)',
+  'radial-gradient(ellipse at 50% 50%,#220005,#060001)',
+  'radial-gradient(ellipse at 40% 60%,#001a10,#000505)',
+  '#040404',
+  'linear-gradient(160deg,#1c1800,#050500)',
+  'radial-gradient(ellipse at 40% 50%,#0a0828,#020108)',
+  'radial-gradient(ellipse at 35% 65%,#051808,#010501)',
+];
+function setBg(i,el){
+  document.querySelectorAll('.bb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('stage').style.background=BGS[i];
+}
+
+const L=()=>['l1','l2','l3','l4'].map(id=>(document.getElementById(id).value||'').trim().toUpperCase()).filter(Boolean);
+
+const d=(css,txt)=>{const e=document.createElement('div');if(css)Object.assign(e.style,css);if(txt!==undefined)e.textContent=txt;return e;};
+const span=(css,txt)=>{const e=document.createElement('span');if(css)Object.assign(e.style,css);if(txt!==undefined)e.textContent=txt;return e;};
+
+const SZ={xl:'clamp(38px,9.5vw,88px)',lg:'clamp(26px,6.5vw,62px)',md:'clamp(18px,4.5vw,44px)',sm:'clamp(13px,2.8vw,28px)',xs:'clamp(10px,1.8vw,16px)'};
+
+function A(t,s,x={}){return d({fontFamily:"'Anton','Impact',sans-serif",fontSize:s,textTransform:'uppercase',letterSpacing:'.03em',color:'#fff',lineHeight:'.9',textShadow:'3px 4px 0 rgba(0,0,0,.95)',display:'block',...x},t)}
+function B(t,s,x={}){return d({fontFamily:"'Bebas Neue','Anton',sans-serif",fontSize:s,textTransform:'uppercase',letterSpacing:'.08em',color:'#fff',lineHeight:'1',textShadow:'2px 3px 0 rgba(0,0,0,.9)',display:'block',...x},t)}
+function C(t,s,x={}){return d({fontFamily:"'Barlow Condensed',sans-serif",fontWeight:'800',fontSize:s,textTransform:'uppercase',letterSpacing:'.15em',color:'rgba(255,255,255,.65)',lineHeight:'1',display:'block',...x},t)}
+function mask(child,extra={}){const m=d({overflow:'hidden',...extra});m.appendChild(child);return m}
+function hline(extra={}){return d({height:'2px',background:'rgba(255,255,255,.5)',transformOrigin:'left',...extra})}
+
+/* ════════════════════════════ 20 ESTILOS ════════════════════════════ */
+const STYLES=[
+
+/* ─── E01 MASK REVEAL — líneas suben desde máscara, breathing loop ─── */
+{name:'E01 — MASK REVEAL',fn(el,ls){
+  el.style.cssText='text-align:left;width:100%';
+  const lines=ls.length?ls:['ESCRIBE TU TEXTO'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{animation:`maskUp .65s ${i*.13}s cubic-bezier(.16,1,.3,1) both`});
+    t.style.animation+=`, breathe ${4+i*.4}s ${i*.6+1}s ease-in-out infinite`;
+    el.appendChild(mask(t,{marginBottom:'2px'}));
+  });
+  const bar=hline({width:'0',animation:'scaleInX .6s .45s cubic-bezier(.22,1,.36,1) both'});
+  bar.style.animation+=', lineGrow 3.5s 1.5s ease-in-out infinite';
+  el.appendChild(d({marginTop:'8px'},undefined));
+  el.appendChild(bar);
+}},
+
+/* ─── E02 TITLE CARD — eyebrow + sidebar + big title, broadcast style ─── */
+{name:'E02 — TITLE CARD',fn(el,ls){
+  el.style.cssText='text-align:left;width:100%;position:relative;padding-left:18px';
+  const sidebar=d({position:'absolute',left:'0',top:'0',bottom:'0',width:'4px',background:'rgba(255,255,255,.7)',
+    animation:'scaleInY .4s cubic-bezier(.22,1,.36,1) both, pulseOp 3s 1s ease-in-out infinite'});
+  el.appendChild(sidebar);
+  const lines=ls.length?ls:['TÍTULO'];
+  if(lines[0]) el.appendChild(C(lines[0],SZ.xs,{animation:'fadeIn .4s .1s ease both',letterSpacing:'.25em',color:'rgba(255,255,255,.45)'}));
+  if(lines[1]||lines[0]){
+    const big=A(lines[1]||lines[0],SZ.xl,{animation:'maskUp .65s .2s cubic-bezier(.16,1,.3,1) both'});
+    big.style.animation+=', breathe 4s 1s ease-in-out infinite';
+    el.appendChild(mask(big,{marginTop:'2px'}));
+  }
+  if(lines[2]) el.appendChild(mask(B(lines[2],SZ.md,{animation:'maskUp .5s .38s cubic-bezier(.16,1,.3,1) both'}),{marginTop:'2px'}));
+  if(lines[3]) el.appendChild(C(lines[3],SZ.xs,{animation:'fadeIn .4s .55s ease both'}));
+  const bar=hline({width:'0',marginTop:'8px',animation:'scaleInX .5s .5s ease both'});
+  el.appendChild(bar);
+}},
+
+/* ─── E03 SCALE BURST — entra desde escala 0 con bounce (overshoot AE) ─── */
+{name:'E03 — SCALE BURST',fn(el,ls){
+  el.style.cssText='text-align:center;width:100%';
+  const lines=ls.length?ls:['ALABEMOS'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{animation:`scaleIn .65s ${i*.15}s cubic-bezier(.34,1.56,.64,1) both`});
+    t.style.animation+=`, breathe ${3.5+i*.4}s ${i*.6+.8}s ease-in-out infinite`;
+    el.appendChild(mask(t,{marginBottom:'2px'}));
+  });
+}},
+
+/* ─── E04 STAGGER WAVE — letra por letra, ola continua ─── */
+{name:'E04 — STAGGER WAVE',fn(el,ls){
+  el.style.cssText='text-align:center;width:100%';
+  const lines=ls.length?ls:['HOSANNA'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const row=d({display:'flex',justifyContent:'center',flexWrap:'wrap',marginBottom:'2px'});
+    let ci=0;
+    [...l].forEach(ch=>{
+      const isSp=ch===' ';
+      const letter=d({
+        fontFamily:"'Anton','Impact',sans-serif",fontSize:sz[i]||SZ.sm,
+        textTransform:'uppercase',letterSpacing:'.03em',color:'#fff',lineHeight:'.9',
+        textShadow:'3px 4px 0 rgba(0,0,0,.95)',display:'inline-block',
+        animation:isSp?'none':`maskUp .45s ${i*.08+ci*.045}s cubic-bezier(.16,1,.3,1) both, charWave ${2.2+ci*.12}s ${ci*.14}s ease-in-out infinite`
+      },isSp?'\u00A0':ch);
+      if(!isSp)ci++;
+      row.appendChild(letter);
+    });
+    el.appendChild(row);
+  });
+}},
+
+/* ─── E05 SHIMMER GOLD — texto con brillo que viaja, AE shine effect ─── */
+{name:'E05 — SHIMMER',fn(el,ls){
+  el.style.cssText='text-align:center;width:100%';
+  const lines=ls.length?ls:['DIOS ES BUENO'];
+  const topBar=hline({width:'50%',margin:'0 auto 10px',opacity:'0',animation:'fadeIn .4s ease both, lineGrow 2.5s 1s ease-in-out infinite'});
+  el.appendChild(topBar);
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm);
+    t.style.backgroundImage='linear-gradient(90deg,#fff 0%,#fff 35%,rgba(255,255,255,.45) 50%,#fff 65%,#fff 100%)';
+    t.style.backgroundSize='250% auto';
+    t.style.WebkitBackgroundClip='text';
+    t.style.WebkitTextFillColor='transparent';
+    t.style.backgroundClip='text';
+    t.style.textShadow='none';
+    t.style.animation=`maskUp .6s ${i*.14}s cubic-bezier(.16,1,.3,1) both, shimmerL ${2.8+i*.3}s ${i*.5+.8}s linear infinite`;
+    el.appendChild(mask(t,{marginBottom:'2px'}));
+  });
+  const botBar=hline({width:'50%',margin:'10px auto 0',opacity:'0',animation:'fadeIn .4s .5s ease both, lineGrow 2.5s 1.5s ease-in-out infinite'});
+  el.appendChild(botBar);
+}},
+
+/* ─── E06 ORBIT — anillos SVG giratorios, texto flotante ─── */
+{name:'E06 — ORBIT',fn(el,ls){
+  el.style.cssText='display:flex;align-items:center;justify-content:center;width:100%;position:relative;min-height:200px';
+  const lines=ls.length?ls:['GLORIA'];
+  const svgW=d({position:'absolute',width:'min(220px,55vw)',height:'min(220px,55vw)',top:'50%',left:'50%',transform:'translate(-50%,-50%)',pointerEvents:'none'});
+  svgW.innerHTML=`<svg viewBox="0 0 220 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+    <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="55 600" style="animation:rotateCW 5s linear infinite;transform-origin:110px 110px"/>
+    <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" stroke-dasharray="22 220" style="animation:rotateCCW 8s linear infinite;transform-origin:110px 110px"/>
+    <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="40 300" style="animation:rotateCW 12s linear infinite;transform-origin:110px 110px"/>
+    <circle cx="210" cy="110" r="5" fill="rgba(255,255,255,.8)" style="animation:rotateCW 5s linear infinite;transform-origin:110px 110px"/>
+    <circle cx="10" cy="110" r="3" fill="rgba(255,255,255,.5)" style="animation:rotateCCW 8s linear infinite;transform-origin:110px 110px"/>
+    <circle cx="110" cy="10" r="2.5" fill="rgba(255,255,255,.35)" style="animation:rotateCW 12s linear infinite;transform-origin:110px 110px"/>
+  </svg>`;
+  el.appendChild(svgW);
+  const cnt=d({position:'relative',zIndex:'2',textAlign:'center'});
+  const sz=[SZ.lg,SZ.md,SZ.sm,SZ.xs];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.xs,{animation:`scaleIn .7s ${i*.15}s cubic-bezier(.34,1.56,.64,1) both`});
+    t.style.animation+=', breathe 4s ease-in-out infinite';
+    cnt.appendChild(mask(t,{marginBottom:'1px'}));
+  });
+  el.appendChild(cnt);
+}},
+
+/* ─── E07 FLIP 3D — entrada rotateX perspectiva, float continuo ─── */
+{name:'E07 — FLIP 3D',fn(el,ls){
+  el.style.cssText='text-align:center;width:100%;perspective:600px';
+  const lines=ls.length?ls:['TE ALABO'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{animation:`tilt3D .7s ${i*.16}s cubic-bezier(.16,1,.3,1) both`});
+    t.style.animation+=`, floatUp ${3.2+i*.4}s ${i*.5}s ease-in-out infinite`;
+    el.appendChild(mask(t,{marginBottom:'3px'}));
+  });
+}},
+
+/* ─── E08 TICKER TRIPLE — headline + 3 bandas ticker a velocidades distintas ─── */
+{name:'E08 — TICKER TRIPLE',fn(el,ls){
+  el.style.cssText='width:100%';
+  const lines=ls.length?ls:['TU FIDELIDAD'];
+  const mkTicker=(txt,spd,rev,op,sz2)=>{
+    const wr=d({overflow:'hidden',borderTop:'1px solid rgba(255,255,255,.15)',borderBottom:'1px solid rgba(255,255,255,.15)',padding:'3px 0'});
+    const in2=d({display:'flex',whiteSpace:'nowrap',animation:`${rev?'tickerRev':'ticker'} ${spd}s linear infinite`});
+    for(let r=0;r<4;r++){const s=C(txt+' · ',sz2||SZ.xs,{padding:'0 12px',color:`rgba(255,255,255,${op})`});in2.appendChild(s);}
+    wr.appendChild(in2);return wr;
+  };
+  el.appendChild(mkTicker(lines[1]||'MAÑANA A MAÑANA · NUEVAS SON TUS MISERICORDIAS',10,false,.35));
+  el.appendChild(d({height:'8px'}));
+  const big=A(lines[0]||'TU FIDELIDAD',SZ.xl,{animation:'maskUp .6s ease cubic-bezier(.16,1,.3,1) both'});
+  big.style.animation+=', breathe 4s ease-in-out infinite';
+  el.appendChild(mask(big));
+  el.appendChild(d({height:'8px'}));
+  el.appendChild(mkTicker(lines[2]||'DIOS ES BUENO · PARA SIEMPRE · AMÉN',14,true,.2));
+  el.appendChild(d({height:'5px'}));
+  el.appendChild(mkTicker(lines[3]||'SANTÍSIMO · MAJESTUOSO · PODEROSO · ETERNO',20,false,.12));
+}},
+
+/* ─── E09 SPOTLIGHT — vignette + haz de luz que barre ─── */
+{name:'E09 — SPOTLIGHT',fn(el,ls){
+  el.style.cssText='position:relative;text-align:center;width:100%;overflow:hidden';
+  const vig=d({position:'absolute',inset:'0',background:'radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.88) 100%)',pointerEvents:'none',zIndex:'2'});
+  el.appendChild(vig);
+  const beam=d({position:'absolute',top:'0',bottom:'0',width:'100px',
+    background:'linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)',
+    animation:'spotlight 5s ease-in-out infinite',pointerEvents:'none',zIndex:'1'});
+  el.appendChild(beam);
+  const front=d({position:'relative',zIndex:'3'});
+  const lines=ls.length?ls:['SANTO'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{animation:`scaleDown .85s ${i*.16}s cubic-bezier(.16,1,.3,1) both`});
+    t.style.animation+=', breathe 5s ease-in-out infinite';
+    front.appendChild(mask(t,{marginBottom:'2px'}));
+  });
+  el.appendChild(front);
+}},
+
+/* ─── E10 DEPTH LAYERS — 3 capas de profundidad, parallax ─── */
+{name:'E10 — DEPTH LAYERS',fn(el,ls){
+  el.style.cssText='position:relative;width:100%;min-height:160px;display:flex;align-items:center;justify-content:center';
+  const lines=ls.length?ls:['PODER','GLORIA'];
+  const bg1=A(lines[0]||'TEXTO',`calc(${SZ.xl} * 1.7)`,{position:'absolute',top:'50%',left:'50%',
+    transform:'translate(-50%,-50%)',color:'rgba(255,255,255,.04)',WebkitTextStroke:'1px rgba(255,255,255,.06)',
+    userSelect:'none',pointerEvents:'none',whiteSpace:'nowrap',textShadow:'none',
+    animation:'breathe 6s ease-in-out infinite'});
+  el.appendChild(bg1);
+  if(lines[1]){
+    const mid=A(lines[1],SZ.lg,{position:'absolute',top:'50%',left:'50%',
+      transform:'translate(calc(-50% + 8px),calc(-50% + 5px))',color:'rgba(255,255,255,.1)',
+      WebkitTextStroke:'1px rgba(255,255,255,.18)',pointerEvents:'none',textShadow:'none',
+      animation:'floatUp 5s .5s ease-in-out infinite'});
+    el.appendChild(mid);
+  }
+  const front=d({position:'relative',zIndex:'3',textAlign:'center'});
+  const sz=[SZ.lg,SZ.md,SZ.sm,SZ.xs];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.xs,{animation:`scaleIn .65s ${i*.15}s cubic-bezier(.34,1.56,.64,1) both`});
+    front.appendChild(mask(t,{marginBottom:'1px'}));
+  });
+  el.appendChild(front);
+}},
+
+/* ─── E11 BROADCAST — telediario, lower-third, dot REC ─── */
+{name:'E11 — BROADCAST',fn(el,ls){
+  el.style.cssText='width:100%;position:relative';
+  const lines=ls.length?ls:['ALABANZA'];
+  const topBar=hline({width:'0',animation:'scaleInX .55s ease both, lineGrow 3s 1s ease-in-out infinite'});
+  el.appendChild(topBar);
+  el.appendChild(d({height:'7px'}));
+  const eyeRow=d({display:'flex',alignItems:'center',gap:'8px',marginBottom:'4px'});
+  const dotEl=d({width:'8px',height:'8px',borderRadius:'50%',background:'#fff',flexShrink:'0',animation:'pulseDot 1.2s ease-in-out infinite'});
+  eyeRow.appendChild(dotEl);
+  eyeRow.appendChild(C(lines[0]||'EN VIVO',SZ.xs,{color:'rgba(255,255,255,.55)',letterSpacing:'.24em',animation:'fadeIn .4s .2s ease both'}));
+  el.appendChild(eyeRow);
+  if(lines[1]||lines[0]){
+    const big=A(lines[1]||lines[0],SZ.xl,{animation:'maskUp .65s .2s cubic-bezier(.16,1,.3,1) both'});
+    big.style.animation+=', breathe 4s 1s ease-in-out infinite';
+    el.appendChild(mask(big));
+  }
+  if(lines[2]) el.appendChild(mask(B(lines[2],SZ.md,{animation:'maskUp .5s .38s cubic-bezier(.16,1,.3,1) both'}),{marginTop:'2px'}));
+  el.appendChild(d({height:'6px'}));
+  const botBar=hline({width:'0',animation:'scaleInX .5s .55s ease both',transformOrigin:'left'});
+  el.appendChild(botBar);
+  el.appendChild(d({height:'5px'}));
+  const tb=d({overflow:'hidden',height:'16px'});
+  const ti=d({display:'flex',whiteSpace:'nowrap',animation:'ticker 12s linear infinite'});
+  for(let r=0;r<4;r++){const s=C((ls.join(' · ')||'ALABANZA · HONRA · GLORIA · PODER · MAJESTAD')+' · ',SZ.xs,{padding:'0 10px',color:'rgba(255,255,255,.22)'});ti.appendChild(s);}
+  tb.appendChild(ti);el.appendChild(tb);
+}},
+
+/* ─── E12 NEON SIGN — marco con glow pulsante, letrero real ─── */
+{name:'E12 — NEON SIGN',fn(el,ls){
+  el.style.cssText='display:flex;align-items:center;justify-content:center;width:100%';
+  const lines=ls.length?ls:['OPEN','HEAVEN'];
+  const frame=d({display:'inline-block',border:'2.5px solid rgba(255,255,255,.75)',padding:'18px 30px 14px',position:'relative',
+    animation:'energize 2.5s ease-in-out infinite'});
+  const inner1=d({position:'absolute',inset:'5px',border:'1px solid rgba(255,255,255,.2)',pointerEvents:'none'});
+  frame.appendChild(inner1);
+  const cnt=d({position:'relative',zIndex:'1',textAlign:'center'});
+  const sz=[SZ.lg,SZ.md,SZ.sm,SZ.xs];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.xs,{
+      textShadow:'2px 2px 0 rgba(0,0,0,.9),0 0 12px rgba(255,255,255,.9),0 0 35px rgba(255,255,255,.45),0 0 70px rgba(255,255,255,.2)',
+      animation:`scaleIn .7s ${i*.14}s cubic-bezier(.34,1.56,.64,1) both`});
+    t.style.animation+=`, pulseOp ${2.2+i*.4}s ${i*.4}s ease-in-out infinite`;
+    cnt.appendChild(mask(t,{marginBottom:'1px'}));
+  });
+  frame.appendChild(cnt);el.appendChild(frame);
+}},
+
+/* ─── E13 SCAN REVEAL — rayo de scan revela el texto ─── */
+{name:'E13 — SCAN REVEAL',fn(el,ls){
+  el.style.cssText='position:relative;width:100%;overflow:hidden;text-align:left';
+  const beam=d({position:'absolute',left:'0',right:'0',height:'5px',
+    background:'linear-gradient(90deg,transparent,rgba(255,255,255,.8) 30%,rgba(255,255,255,.8) 70%,transparent)',
+    boxShadow:'0 0 15px rgba(255,255,255,.6),0 0 30px rgba(255,255,255,.25)',
+    animation:'scanV 2.8s ease-in-out infinite',pointerEvents:'none',zIndex:'3'});
+  el.appendChild(beam);
+  const lines=ls.length?ls:['TEXTO'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  const front=d({position:'relative',zIndex:'1'});
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{animation:`maskUp .6s ${i*.14}s cubic-bezier(.16,1,.3,1) both`});
+    t.style.animation+=', breathe 4.5s ease-in-out infinite';
+    front.appendChild(mask(t,{marginBottom:'2px'}));
+  });
+  el.appendChild(front);
+}},
+
+/* ─── E14 TYPEWRITER PRO — escribe letra por letra, cursor vivo ─── */
+{name:'E14 — TYPEWRITER PRO',fn(el,ls){
+  el.style.cssText='text-align:left;width:100%';
+  const lines=ls.length?ls:['ESCRIBIENDO...'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  const cursor=d({display:'inline-block',width:'5px',height:'.82em',background:'rgba(255,255,255,.9)',
+    verticalAlign:'baseline',marginLeft:'4px',animation:'pulseOp .55s ease-in-out infinite'});
+  lines.forEach((l,i)=>{
+    const wr=d({overflow:'hidden',whiteSpace:'nowrap',marginBottom:'3px'});
+    const t=d({
+      fontFamily:i===0?"'Anton',sans-serif":"'Barlow Condensed',sans-serif",
+      fontWeight:i===0?'400':'800',
+      fontSize:sz[i]||SZ.sm,textTransform:'uppercase',
+      letterSpacing:i===0?'.03em':'.12em',color:'#fff',lineHeight:'.95',
+      textShadow:'3px 4px 0 rgba(0,0,0,.95)',
+      display:'inline-block',overflow:'hidden',
+      animation:`typewr .85s ${i*.72}s steps(${l.length},end) both`
+    },l);
+    if(i===lines.length-1)t.appendChild(cursor);
+    wr.appendChild(t);el.appendChild(wr);
+  });
+}},
+
+/* ─── E15 STAMP — sello inclinado, flotación continua ─── */
+{name:'E15 — STAMP',fn(el,ls){
+  el.style.cssText='display:flex;align-items:center;justify-content:center;width:100%';
+  const lines=ls.length?ls:['HOSANNA'];
+  const stamp=d({border:'3.5px solid rgba(255,255,255,.85)',padding:'14px 30px 12px',
+    position:'relative',textAlign:'center',transform:'rotate(-2deg)',
+    boxShadow:'5px 5px 0 rgba(0,0,0,.75),0 0 24px rgba(255,255,255,.07)',
+    animation:'scaleIn .6s cubic-bezier(.34,1.56,.64,1) both'});
+  stamp.style.animation+=', floatUpR 3.8s 1s ease-in-out infinite';
+  const notch=d({position:'absolute',inset:'5px',border:'1.5px dashed rgba(255,255,255,.28)',pointerEvents:'none'});
+  stamp.appendChild(notch);
+  const cnt=d({position:'relative',zIndex:'1'});
+  cnt.appendChild(C('✦ ALABANZA ✦',SZ.xs,{textAlign:'center',letterSpacing:'.24em',color:'rgba(255,255,255,.45)',animation:'fadeIn .4s .5s ease both'}));
+  cnt.appendChild(hline({margin:'3px 0',background:'rgba(255,255,255,.3)'}));
+  const sz=[SZ.lg,SZ.md,SZ.sm,SZ.xs];
+  lines.forEach((l,i)=>{
+    const t=B(l,sz[i]||SZ.xs,{textAlign:'center',animation:`maskUp .5s ${.4+i*.12}s ease both`});
+    cnt.appendChild(mask(t,{marginBottom:'1px'}));
+  });
+  cnt.appendChild(hline({margin:'3px 0',background:'rgba(255,255,255,.3)'}));
+  stamp.appendChild(cnt);el.appendChild(stamp);
+}},
+
+/* ─── E16 ELASTIC — palabras entran con spring, alternadas sólido/outline ─── */
+{name:'E16 — ELASTIC',fn(el,ls){
+  el.style.cssText='text-align:center;width:100%';
+  const lines=ls.length?ls:['TU AMOR'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const row=d({display:'flex',justifyContent:'center',flexWrap:'wrap',gap:'0 10px',marginBottom:'3px'});
+    l.split(' ').forEach((w,wi)=>{
+      const isOut=wi%2===1;
+      const t=A(w,sz[i]||SZ.sm,{
+        color:isOut?'transparent':'#fff',
+        WebkitTextStroke:isOut?'2px rgba(255,255,255,.85)':'none',
+        textShadow:isOut?'none':'3px 4px 0 rgba(0,0,0,.95)',
+        animation:`scaleIn .65s ${i*.12+wi*.1}s cubic-bezier(.34,1.56,.64,1) both`
+      });
+      t.style.animation+=`, breathe ${2.8+wi*.3}s ${wi*.4+.8}s ease-in-out infinite`;
+      row.appendChild(mask(t));
+    });
+    el.appendChild(row);
+  });
+}},
+
+/* ─── E17 CINEMATIC — barras de cine, viñeta, entrada elegante ─── */
+{name:'E17 — CINEMATIC',fn(el,ls){
+  el.style.cssText='position:relative;text-align:center;width:100%;overflow:hidden';
+  const vig=d({position:'absolute',inset:'0',background:'radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.82) 100%)',pointerEvents:'none',zIndex:'2'});
+  el.appendChild(vig);
+  ['top:0','bottom:0'].forEach(pos=>{
+    const bar=d({position:'absolute',left:'0',right:'0',height:'20px',background:'rgba(0,0,0,.65)',pointerEvents:'none',zIndex:'3'});
+    const [prop,val]=pos.split(':');bar.style[prop]=val;
+    el.appendChild(bar);
+  });
+  const front=d({position:'relative',zIndex:'4',padding:'18px 0'});
+  const lines=ls.length?ls:['EN EL NOMBRE'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{letterSpacing:i===0?'.06em':'.03em',
+      animation:`scaleDown .95s ${i*.18}s cubic-bezier(.16,1,.3,1) both`});
+    t.style.animation+=', breathe 5s ease-in-out infinite';
+    front.appendChild(mask(t,{marginBottom:'3px'}));
+  });
+  el.appendChild(front);
+}},
+
+/* ─── E18 SWING Y — cada línea entra con rotateY, efecto flip lateral ─── */
+{name:'E18 — SWING Y',fn(el,ls){
+  el.style.cssText='text-align:left;width:100%;perspective:700px';
+  const lines=ls.length?ls:['CANTA'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.sm,{animation:`swingIn .7s ${i*.16}s cubic-bezier(.16,1,.3,1) both`});
+    t.style.animation+=`, floatUp ${3.5+i*.4}s ${i*.6}s ease-in-out infinite`;
+    el.appendChild(mask(t,{marginBottom:'2px'}));
+  });
+}},
+
+/* ─── E19 RIPPLE TITLE — anillos expandiéndose + título central ─── */
+{name:'E19 — RIPPLE TITLE',fn(el,ls){
+  el.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:180px';
+  for(let r=0;r<3;r++){
+    const ring=d({position:'absolute',top:'50%',left:'50%',
+      width:`min(${140+r*40}px,${35+r*10}vw)`,height:`min(${140+r*40}px,${35+r*10}vw)`,
+      border:'1px solid rgba(255,255,255,.2)',borderRadius:'50%',
+      animation:`rippleOut ${2.5+r*.8}s ${r*.85}s ease-out infinite`,pointerEvents:'none'});
+    el.appendChild(ring);
+  }
+  const cnt=d({position:'relative',zIndex:'2',textAlign:'center'});
+  const lines=ls.length?ls:['GLORIA'];
+  const sz=[SZ.lg,SZ.md,SZ.sm,SZ.xs];
+  lines.forEach((l,i)=>{
+    const t=A(l,sz[i]||SZ.xs,{animation:`scaleIn .65s ${i*.15}s cubic-bezier(.34,1.56,.64,1) both`});
+    t.style.animation+=', breathe 4s ease-in-out infinite';
+    cnt.appendChild(mask(t,{marginBottom:'1px'}));
+  });
+  el.appendChild(cnt);
+}},
+
+/* ─── E20 GRAND FINALE — todo junto: reglas, ripple, 4 estilos de texto ─── */
+{name:'E20 — GRAND FINALE',fn(el,ls){
+  el.style.cssText='position:relative;width:100%;text-align:center';
+  for(let r=0;r<2;r++){
+    const ring=d({position:'absolute',top:'50%',left:'50%',
+      width:`min(${200+r*60}px,${50+r*15}vw)`,height:`min(${160+r*50}px,${40+r*12}vw)`,
+      border:'1px solid rgba(255,255,255,.08)',borderRadius:'50%',
+      animation:`rippleOut ${3.5+r}s ${r*1.8}s ease-out infinite`,pointerEvents:'none'});
+    el.appendChild(ring);
+  }
+  const front=d({position:'relative',zIndex:'2'});
+  const mkRule=()=>{
+    const w=d({display:'flex',alignItems:'center',gap:'8px',margin:'6px 0'});
+    const r1=hline({flex:'1',background:'linear-gradient(90deg,transparent,rgba(255,255,255,.6))',animation:'scaleInX .5s ease both',transformOrigin:'right'});
+    r1.style.animation+=', lineGrow 3s 1s ease-in-out infinite';
+    const dot=d({width:'5px',height:'5px',borderRadius:'50%',background:'#fff',flexShrink:'0',animation:'pulseDot 2.2s ease-in-out infinite'});
+    const r2=hline({flex:'1',background:'linear-gradient(90deg,rgba(255,255,255,.6),transparent)',animation:'scaleInX .5s .05s ease both',transformOrigin:'left'});
+    r2.style.animation+=', lineGrow 3s 1s ease-in-out infinite';
+    w.appendChild(r1);w.appendChild(dot);w.appendChild(r2);return w;
+  };
+  front.appendChild(mkRule());
+  const lines=ls.length?ls:['GRANDE ES','TU FIDELIDAD','SEÑOR'];
+  const sz=[SZ.xl,SZ.lg,SZ.md,SZ.sm];
+  const variants=[
+    (t,s)=>{const el2=A(t,s,{animation:'maskUp .7s cubic-bezier(.16,1,.3,1) both'});el2.style.animation+=', breathe 4s 1s ease-in-out infinite';return el2;},
+    (t,s)=>A(t,s,{color:'transparent',WebkitTextStroke:'2.5px rgba(255,255,255,.85)',textShadow:'none',animation:'maskUp .7s .15s cubic-bezier(.16,1,.3,1) both'}),
+    (t,s)=>B(t,s,{animation:'maskUp .6s .28s cubic-bezier(.16,1,.3,1) both'}),
+    (t,s)=>C(t,s,{animation:'fadeIn .5s .4s ease both'}),
+  ];
+  lines.forEach((l,i)=>{
+    front.appendChild(mask(variants[Math.min(i,3)](l,sz[i]||SZ.sm),{marginBottom:'2px'}));
+  });
+  front.appendChild(mkRule());
+  el.appendChild(front);
+}},
+
+];
+
+/* ════ NAV ════ */
+const nav=document.getElementById('nav');
+const nl=document.createElement('span');nl.className='nl';nl.textContent='Estilo:';nav.appendChild(nl);
+STYLES.forEach((s,i)=>{
+  const btn=document.createElement('button');
+  btn.className='ns'+(i===0?' on':'');
+  btn.textContent=s.name.split('—')[0].trim();
+  btn.onclick=()=>go(i,btn);
+  nav.appendChild(btn);
+});
+
+let cur=0;
+function go(i,btn){
+  document.querySelectorAll('.ns').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');cur=i;render();
+}
+function render(){
+  const el=document.getElementById('render');
+  el.innerHTML='';
+  STYLES[cur].fn(el,L());
+  document.getElementById('slbl').textContent=STYLES[cur].name;
+}
+['l1','l2','l3','l4'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
